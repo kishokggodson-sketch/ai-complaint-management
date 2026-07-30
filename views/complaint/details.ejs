@@ -1,0 +1,172 @@
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>Complaint Details</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+
+                    <th width="30%">Complaint ID</th>
+
+                    <td>
+                        <%= complaint.complaintId %>
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Title</th>
+
+                    <td>
+                        <%= complaint.title %>
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Description</th>
+
+                    <td>
+                        <%= complaint.description %>
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Category</th>
+
+                    <td>
+                        <%= complaint.category %>
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Priority</th>
+
+                    <td>
+                        <%= complaint.priority %>
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Status</th>
+
+                    <td>
+                        <%= complaint.status %>
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Admin Remark</th>
+
+                    <td>
+                        <%= complaint.adminRemark || "No remarks yet." %>
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Submitted On</th>
+
+                    <td>
+                        <%= complaint.createdAt.toLocaleString() %>
+                    </td>
+
+                </tr>
+
+                <% if(complaint.image){ %>
+
+                    <tr>
+
+                        <th>Uploaded Image</th>
+
+                        <td>
+
+                            <img src="/uploads/complaint-images/<%= complaint.image %>" class="img-fluid rounded"
+                                style="max-width:400px;">
+
+                        </td>
+
+                    </tr>
+
+                    <% } %>
+
+                        <% if(complaint.voice){ %>
+
+                            <tr>
+
+                                <th>Voice Recording</th>
+
+                                <td>
+
+                                    <audio controls>
+
+                                        <source src="/uploads/complaint-voice/<%= complaint.voice %>">
+
+                                    </audio>
+
+                                </td>
+
+                            </tr>
+
+                            <% } %>
+
+            </table>
+
+            <a href="/complaints" class="btn btn-secondary">
+                Back
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="card mt-3">
+
+        <div class="card-header bg-info text-white">
+
+            Assignment Details
+
+        </div>
+
+        <div class="card-body">
+
+            <p>
+
+                <strong>Department:</strong>
+
+                <%= complaint.assignedDepartment || "Waiting for assignment" %>
+
+            </p>
+
+            <p>
+
+                <strong>Officer:</strong>
+
+                <%= complaint.assignedOfficer || "Not Assigned" %>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>

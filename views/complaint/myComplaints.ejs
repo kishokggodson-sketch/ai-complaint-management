@@ -1,0 +1,156 @@
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>My Complaints</h2>
+
+        <a href="/complaints/create" class="btn btn-primary">
+            + New Complaint
+        </a>
+
+    </div>
+
+    <% if (complaints.length === 0) { %>
+
+        <div class="alert alert-info">
+
+            No complaints found.
+
+        </div>
+
+    <% } else { %>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Complaint ID</th>
+
+                    <th>Title</th>
+
+                    <th>Category</th>
+
+                    <th>Priority</th>
+
+                    <th>Status</th>
+
+                    <th>Date</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <% complaints.forEach(complaint => { %>
+
+                <tr>
+
+                    <td>
+                        <%= complaint.complaintId %>
+                    </td>
+
+                    <td>
+                        <%= complaint.title %>
+                    </td>
+
+                    <td>
+                        <%= complaint.category %>
+                    </td>
+
+                    <td>
+
+                        <% if(complaint.priority==="Critical"){ %>
+
+                            <span class="badge bg-danger">
+                                <%= complaint.priority %>
+                            </span>
+
+                        <% } else if(complaint.priority==="High"){ %>
+
+                            <span class="badge bg-warning text-dark">
+                                <%= complaint.priority %>
+                            </span>
+
+                        <% } else if(complaint.priority==="Medium"){ %>
+
+                            <span class="badge bg-info">
+                                <%= complaint.priority %>
+                            </span>
+
+                        <% } else { %>
+
+                            <span class="badge bg-success">
+                                <%= complaint.priority %>
+                            </span>
+
+                        <% } %>
+
+                    </td>
+
+                    <td>
+
+                        <% if(complaint.status==="Resolved"){ %>
+
+                            <span class="badge bg-success">
+                                <%= complaint.status %>
+                            </span>
+
+                        <% } else if(complaint.status==="In Progress"){ %>
+
+                            <span class="badge bg-warning text-dark">
+                                <%= complaint.status %>
+                            </span>
+
+                        <% } else if(complaint.status==="Rejected"){ %>
+
+                            <span class="badge bg-danger">
+                                <%= complaint.status %>
+                            </span>
+
+                        <% } else { %>
+
+                            <span class="badge bg-secondary">
+                                <%= complaint.status %>
+                            </span>
+
+                        <% } %>
+
+                    </td>
+
+                    <td>
+
+                        <%= complaint.createdAt.toLocaleDateString() %>
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="/complaints/<%= complaint._id %>"
+                            class="btn btn-primary btn-sm"
+                        >
+                            View
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                <% }) %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <% } %>
+
+</div>

@@ -1,0 +1,326 @@
+<div class="container-fluid mt-4">
+
+    <!-- Page Heading -->
+    <div class="row mb-4">
+
+        <div class="col-md-12">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body">
+
+                    <h2 class="fw-bold">
+                        Admin Dashboard
+                    </h2>
+
+                    <p class="text-muted">
+                        Welcome, <%= user.name %>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card bg-primary text-white shadow">
+
+                <div class="card-body text-center">
+
+                    <h6>Total Users</h6>
+
+                    <h2>
+                        <%= totalUsers %>
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card bg-dark text-white shadow">
+
+                <div class="card-body text-center">
+
+                    <h6>Total Complaints</h6>
+
+                    <h2>
+                        <%= totalComplaints %>
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card bg-warning shadow">
+
+                <div class="card-body text-center">
+
+                    <h6>Pending</h6>
+
+                    <h2>
+                        <%= pendingComplaints %>
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card bg-info text-white shadow">
+
+                <div class="card-body text-center">
+
+                    <h6>In Progress</h6>
+
+                    <h2>
+                        <%= inProgressComplaints %>
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card bg-success text-white shadow">
+
+                <div class="card-body text-center">
+
+                    <h6>Resolved</h6>
+
+                    <h2>
+                        <%= resolvedComplaints %>
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="row mt-4">
+
+        <div class="col-md-12">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <a href="/admin/complaints" class="btn btn-primary me-2">
+                        Manage Complaints
+                    </a>
+
+                    <a href="/admin/users" class="btn btn-success me-2">
+                        Manage Users
+                    </a>
+
+                    <a href="/admin/reports" class="btn btn-warning me-2">
+                        Reports
+                    </a>
+
+                    <a href="/admin/analytics" class="btn btn-info me-2">
+                        Analytics
+                    </a>
+
+                    <a href="/logout" class="btn btn-danger">
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Complaints -->
+
+    <div class="row mt-4">
+
+        <div class="col-md-12">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h5 class="mb-0">
+
+                        Recent Complaints
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <% if(recentComplaints.length===0){ %>
+
+                        <div class="alert alert-info">
+
+                            No complaints available.
+
+                        </div>
+
+                        <% } else { %>
+
+                            <div class="table-responsive">
+
+                                <table class="table table-hover table-bordered">
+
+                                    <thead class="table-light">
+
+                                        <tr>
+
+                                            <th>ID</th>
+                                            <th>User</th>
+                                            <th>Title</th>
+                                            <th>Category</th>
+                                            <th>Priority</th>
+                                            <th>Status</th>
+                                            <th>Date</th>
+                                            <th>Action</th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        <% recentComplaints.forEach(function(item){ %>
+
+                                            <tr>
+
+                                                <td>
+                                                    <%= item.complaintId %>
+                                                </td>
+
+                                                <td>
+                                                    <%= item.user ? item.user.name : "N/A" %>
+                                                </td>
+
+                                                <td>
+                                                    <%= item.title %>
+                                                </td>
+
+                                                <td>
+                                                    <span class="badge bg-secondary">
+                                                        <%= item.category %>
+                                                    </span>
+                                                </td>
+
+                                                <td>
+
+                                                    <% if(item.priority==="Critical" ){ %>
+
+                                                        <span class="badge bg-danger">
+                                                            Critical
+                                                        </span>
+
+                                                        <% } else if(item.priority==="High" ){ %>
+
+                                                            <span class="badge bg-warning text-dark">
+                                                                High
+                                                            </span>
+
+                                                            <% } else if(item.priority==="Medium" ){ %>
+
+                                                                <span class="badge bg-info">
+                                                                    Medium
+                                                                </span>
+
+                                                                <% } else { %>
+
+                                                                    <span class="badge bg-success">
+                                                                        Low
+                                                                    </span>
+
+                                                                    <% } %>
+
+                                                </td>
+
+                                                <td>
+
+                                                    <% if(item.status==="Resolved" ){ %>
+
+                                                        <span class="badge bg-success">
+                                                            Resolved
+                                                        </span>
+
+                                                        <% } else if(item.status==="In Progress" ){ %>
+
+                                                            <span class="badge bg-primary">
+                                                                In Progress
+                                                            </span>
+
+                                                            <% } else { %>
+
+                                                                <span class="badge bg-warning text-dark">
+                                                                    Pending
+                                                                </span>
+
+                                                                <% } %>
+
+                                                </td>
+
+                                                <td>
+
+                                                    <%= item.createdAt.toLocaleDateString() %>
+
+                                                </td>
+
+                                                <td>
+
+                                                    <a href="/admin/complaints/<%= item._id %>"
+                                                        class="btn btn-sm btn-primary">
+                                                        View
+                                                    </a>
+
+                                                </td>
+
+                                            </tr>
+
+                                            <% }) %>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                            <% } %>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
